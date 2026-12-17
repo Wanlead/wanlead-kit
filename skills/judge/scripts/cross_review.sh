@@ -109,12 +109,17 @@ if [[ ! -s "$report" ]] && command -v script >/dev/null 2>&1; then
     codex) cmd+="exec ${KIT_JUDGE_ARGS:-} $(printf '%q' "$ask")" ;;
     *)     cmd+="-p $(printf '%q' "$ask") ${KIT_JUDGE_ARGS:-}" ;;
   esac
+  rc=0
   if script -qec true /dev/null >/dev/null 2>&1; then
-    script -qec "$cmd" /dev/null > "$report" 2>&1 || true        # util-linux (Linux)
+    script -qec "$cmd" /dev/null > "$report" 2>&1 || rc=$?        # util-linux (Linux); -e passes the judge's exit code
   else
-    script -q /dev/null bash -c "$cmd" > "$report" 2>&1 || true  # BSD (macOS)
+    script -q /dev/null bash -c "$cmd" > "$report" 2>&1 || rc=$?  # BSD (macOS)
   fi
   tr -d '\r' < "$report" > "$report.tmp" && mv "$report.tmp" "$report"
+  if [[ $rc -ne 0 ]]; then
+    echo "judge $judge failed in terminal retry (exit $rc); its output is in $report. Not a clean review." >&2
+    exit 4
+  fi
 fi
 if [[ ! -s "$report" ]] || ! grep -q '[^[:space:]]' "$report"; then
   echo "judge $judge returned no output; not a clean review. Run it by hand: $judge -p \"...\"" >&2

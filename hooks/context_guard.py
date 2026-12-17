@@ -60,7 +60,7 @@ def main():
     warn = as_int(os.environ.get("KIT_CTX_WARN"), 250000)
     limit = as_int(os.environ.get("KIT_CTX_LIMIT"), 350000)
     used = context_tokens(path)
-    if used < warn:
+    if used < min(warn, limit):  # a WARN set above LIMIT must not silence the limit
         return
     k = used // 1000
     if used >= limit:
