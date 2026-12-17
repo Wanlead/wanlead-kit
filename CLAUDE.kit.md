@@ -1,4 +1,4 @@
-<!-- claude-kit:start (managed by claude-kit/install.sh; edit the kit, not this block) -->
+<!-- wanlead-kit:start (managed by wanlead-kit/install.sh; edit the kit, not this block) -->
 # Kit: workflow rules
 
 ## Memory
@@ -24,4 +24,4 @@
 ## Learning
 - Same correction twice → `/spell` it (enforcer first: structure > test/lint > skill > prose).
 - Don't write the user's own posts or final opinions for them unless asked; draft options, they decide.
-<!-- claude-kit:end -->
+<!-- wanlead-kit:end -->

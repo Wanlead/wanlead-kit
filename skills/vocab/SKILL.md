@@ -29,4 +29,4 @@ Run when no map for the topic exists in `references/`, or the user asks for a fu
 ## Rules
 - Map files are reference material: never paste a whole map into a prompt. Pick.
 - Update a map when a session finds a missing term; keep groups sorted by importance.
-- If the `claude-kit` repo is checked out, also copy a new map into its `skills/vocab/references/` and commit it, so every machine and cloud session gets it.
+- If the `wanlead-kit` repo is checked out, also copy a new map into its `skills/vocab/references/` and commit it, so every machine and cloud session gets it.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# claude-kit installer. Idempotent: run it again to update.
+# wanlead-kit installer. Idempotent: run it again to update.
 #
 #   bash install.sh                    # install for every project (~/.claude)
 #   bash install.sh --project <dir>    # install into one repo (<dir>/.claude + <dir>/CLAUDE.md), commit it
@@ -120,8 +120,8 @@ old = ""
 if os.path.exists(claude_md):
     with open(claude_md, encoding="utf-8") as f:
         old = f.read()
-pat = re.compile(r"<!-- claude-kit:start.*?<!-- claude-kit:end -->", re.S)
-new = pat.sub(lambda _: block, old) if pat.search(old) else (old.rstrip() + "\n\n" + block + "\n").lstrip()
+pat = re.compile(r"<!-- (?:claude|wanlead)-kit:start.*?<!-- (?:claude|wanlead)-kit:end -->", re.S)  # old name too
+new = pat.sub(lambda _: block, old, count=1) if pat.search(old) else (old.rstrip() + "\n\n" + block + "\n").lstrip()
 with open(claude_md, "w", encoding="utf-8") as f:
     f.write(new)
 PY

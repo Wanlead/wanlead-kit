@@ -1,4 +1,4 @@
-# claude-kit
+# wanlead-kit
 
 Memory that survives sessions, expert-grade prompts, and a rival-model judge, for Claude Code.
 
@@ -44,4 +44,4 @@ For the rival judge, install one of these on the same machine (first found wins:
 
 ## Update or remove
 - Update: pull this folder, run `bash install.sh` again (idempotent).
-- Remove: delete the `claude-kit:start … claude-kit:end` block from CLAUDE.md, the two `/hooks/kit/` entries from settings.json, and the skill folders.
+- Remove: delete the `wanlead-kit:start … wanlead-kit:end` block from CLAUDE.md, the two `/hooks/kit/` entries from settings.json, and the skill folders.
